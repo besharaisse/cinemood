@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMood: find a film for your mood</title>
+  <meta name="description" content="Mix six moods, get films that match, and keep a diary of what you watch.">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-hue="deep">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="CineMood home">
+      <img src="images/logo.png" alt="" id="logoImage">
+      <span id="logoText" hidden>CineMood</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="moods.html">Films</a>
+      <a href="top-picks.html">Lists</a>
+      <a href="movie-night.html">Movie night</a>
+      <a href="diary.html">Diary</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="signup.html" id="signupLink">Sign Up</a>
+    </nav>
+    <button class="solid" id="logButton" type="button">Log a film</button>
+  </header>
+
+  <main id="main">
+    <section class="stage" id="stage" aria-labelledby="stageTitle">
+      <div class="screen" data-hue="cream">
+        <h1 id="stageTitle">What are you in the mood for?</h1>
+        <p class="feature" id="featureTitle">Loading films</p>
+        <p class="facts" id="featureFacts"></p>
+        <p class="why" id="featureWhy"></p>
+        <div class="row center">
+          <button class="solid" id="featureOpen">See the film</button>
+          <button id="featureSave">Add to watchlist</button>
+          <button id="featureNext">Show another</button>
+        </div>
+        <div class="ribbons" id="ribbons" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="desk" data-hue="almond" aria-label="Mood faders">
+      <div class="wrap">
+        <form class="feel" id="feelForm">
+          <label for="feelText">How are you feeling?</label>
+          <input type="text" id="feelText" maxlength="200" placeholder="Tired, but I want to laugh" autocomplete="off">
+          <button class="solid" type="submit">Set my mood</button>
+        </form>
+        <p class="status" id="feelStatus" role="status">Say it in your own words, or move the faders yourself.</p>
+        <div class="faders" id="faders"></div>
+        <div class="row spread">
+          <div class="row" id="presets" role="group" aria-label="Ready-made mixes"></div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="shortOnly"> 2 hours or less</label>
+            <label class="check" id="unseenLabel" hidden><input type="checkbox" id="unseenOnly"> Hide watched</label>
+            <label class="check" id="tasteLabel" hidden><input type="checkbox" id="useTaste" checked> Use my taste</label>
+          </div>
+        </div>
+        <div class="row spread">
+          <div class="row">
+            <button id="surprise">Surprise me</button>
+            <button id="copyLink">Copy link to this mix</button>
+          </div>
+          <button id="dim" aria-pressed="false">Dim the lights</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" data-hue="blossom" aria-labelledby="nextTitle"><div class="wrap">
+      <h2 id="nextTitle">Also a good match</h2>
+      <div class="films six" id="alsoGood"></div>
+    </div></section>
+
+    <section class="band" data-hue="almond" aria-labelledby="diaryTitle"><div class="wrap">
+      <div class="row spread"><h2 id="diaryTitle">Your film diary</h2><a href="diary.html">Open the diary</a></div>
+      <div id="homeDiary"></div>
+    </div></section>
+
+    <section class="band" data-hue="moss" aria-labelledby="listTitle"><div class="wrap">
+      <div class="row spread"><h2 id="listTitle">Lists for tonight</h2><a href="top-picks.html">See all lists</a></div>
+      <div class="lists" id="homeLists"></div>
+    </div></section>
+
+    <section class="band" data-hue="cream" aria-labelledby="revTitle"><div class="wrap">
+      <div class="row spread"><h2 id="revTitle">From our reviews</h2><a href="reviews.html">Read reviews</a></div>
+      <div class="reviews" id="homeReviews"></div>
+    </div></section>
+
+    <section class="band" data-hue="blackberry" aria-labelledby="findTitle"><div class="wrap find">
+      <div>
+        <h2 id="findTitle">Already have a film in mind?</h2>
+        <p>Look it up to see its mood blend and what else feels like it.</p>
+        <label for="movieSearch">Film, director or actor</label>
+        <input type="search" id="movieSearch" placeholder="Try Paddington or Fincher" autocomplete="off">
+        <p class="status" id="searchStatus" role="status"></p>
+      </div>
+      <div class="films three" id="searchHits"></div>
+    </div></section>
+    <audio id="cinemaSound" src="audio/cinema.mp3" preload="none"></audio>
+    <p class="sr" role="status" id="announce"></p>
+  </main>
+
+  <footer>
+    <p>© 2026 CineMood. Designed and built by <a href="https://besharaisse.github.io/">Beshara Isse</a>. <a href="about.html">How it works</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/films.js"></script>
+  <script src="js/posters.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/feelings.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

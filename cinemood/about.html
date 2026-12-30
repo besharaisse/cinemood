@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About CineMood</title>
+  <meta name="description" content="How CineMood turns a mood into a ranked list of films.">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-hue="almond">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="CineMood home">
+      <img src="images/logo.png" alt="" id="logoImage">
+      <span id="logoText" hidden>CineMood</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="moods.html">Films</a>
+      <a href="top-picks.html">Lists</a>
+      <a href="movie-night.html">Movie night</a>
+      <a href="diary.html">Diary</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="signup.html" id="signupLink">Sign Up</a>
+    </nav>
+    <button class="solid" id="logButton" type="button">Log a film</button>
+  </header>
+
+  <main id="main">
+    <section class="band"><div class="wrap">
+      <h1>Movies that match how you feel</h1>
+      <p class="intro">CineMood is a movie discovery website that helps people find films based on how they feel. Instead of browsing endless categories, you set a mood and get films that match it. Then you can log what you watched and see your taste take shape.</p>
+    </div></section>
+    <section class="band" data-hue="moss"><div class="wrap">
+      <h2>How a match is worked out</h2>
+      <div class="steps">
+        <p>Every film has six mood scores from 0 to 10. They are set by hand, so they are opinions you can argue with.</p>
+        <p>Your faders make the same kind of list. CineMood compares the shape of the two lists using cosine similarity, a standard measure in recommendation systems.</p>
+        <p>The closer the shapes, the higher the match. Films you like or add to your watchlist give a small nudge.</p>
+      </div>
+      <h3>A worked example: suspense with some comedy</h3>
+      <div class="scroll"><table id="worked"></table></div>
+      <p id="workedNote"></p>
+    </div></section>
+    <section class="band" data-hue="blossom"><div class="wrap">
+      <h2>How it reads your feelings</h2>
+      <p class="intro">When you type how you feel, a small naive Bayes classifier turns your words into fader levels. It learned from about 300 short example phrases, by counting which words turn up with which mood. It runs in your browser, so what you type is never sent anywhere. It only knows words from its examples, and it says so when it doesn't recognize any.</p>
+    </div></section>
+    <section class="band" data-hue="cream"><div class="wrap">
+      <h2>What the colors mean</h2>
+      <div class="films six" id="colorKey"></div>
+    </div></section>
+    <section class="band" data-hue="blackberry"><div class="wrap">
+      <h2>How it is built</h2>
+      <p class="intro">Plain HTML, CSS and JavaScript, with no frameworks. The matching code is separate from the page code and has its own automated tests. Your diary, lists and profile are kept in your browser. Only reviews you choose to share with a CineMood account leave it.</p>
+      <div id="tmdbCredit" hidden>
+        <h3>Credits</h3>
+        <img src="images/tmdb.svg" alt="TMDB" width="140">
+        <p>Posters come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      </div>
+    </div></section>
+  </main>
+
+  <footer>
+    <p>© 2026 CineMood. Designed and built by <a href="https://besharaisse.github.io/">Beshara Isse</a>. <a href="about.html">How it works</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/films.js"></script>
+  <script src="js/posters.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Films: CineMood</title>
+  <meta name="description" content="Browse every CineMood film by mood, decade and length.">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-hue="cream">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="CineMood home">
+      <img src="images/logo.png" alt="" id="logoImage">
+      <span id="logoText" hidden>CineMood</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="moods.html" aria-current="page">Films</a>
+      <a href="top-picks.html">Lists</a>
+      <a href="movie-night.html">Movie night</a>
+      <a href="diary.html">Diary</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="signup.html" id="signupLink">Sign Up</a>
+    </nav>
+    <button class="solid" id="logButton" type="button">Log a film</button>
+  </header>
+
+  <main id="main">
+    <section class="band"><div class="wrap">
+      <h1>Films by mood</h1>
+      <p class="intro">Pick a mood, then narrow it down. Films without a poster show a patchwork of their moods: the bigger the patch, the more of that mood you get.</p>
+      <div class="row" id="moodFilters" role="group" aria-label="Mood"></div>
+      <div class="row tools">
+        <div class="field wide"><label for="browseSearch">Search</label><input type="search" id="browseSearch" placeholder="Film, director or actor"></div>
+        <div class="field"><label for="browseDecade">Decade</label><select id="browseDecade"><option value="">Any decade</option></select></div>
+        <div class="field"><label for="browseLength">Length</label>
+          <select id="browseLength"><option value="999">Any length</option><option value="99">Under 100 minutes</option><option value="120">2 hours or less</option></select></div>
+        <div class="field"><label for="browseSort">Sort by</label>
+          <select id="browseSort"><option value="mood">Strongest mood</option><option value="new">Newest</option><option value="old">Oldest</option><option value="short">Shortest</option><option value="title">Title</option><option value="stars">Your rating</option></select></div>
+        <label class="check"><input type="checkbox" id="browseUnseen"> Hide watched</label>
+      </div>
+      <p class="status" id="browseStatus" role="status"></p>
+      <div class="films" id="browseGrid"></div>
+    </div></section>
+  </main>
+
+  <footer>
+    <p>© 2026 CineMood. Designed and built by <a href="https://besharaisse.github.io/">Beshara Isse</a>. <a href="about.html">How it works</a></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/films.js"></script>
+  <script src="js/posters.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

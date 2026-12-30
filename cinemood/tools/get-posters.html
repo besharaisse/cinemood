@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Add posters to CineMood</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    ol { padding-left: 1.3em; max-width: 62ch }
+    li { margin-bottom: .5em }
+    #found { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px }
+    #found img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; border-radius: 3px }
+    #found div { font-size: .9rem }
+  </style>
+</head>
+<body data-hue="cream">
+  <main class="band"><div class="wrap">
+    <h1>Add the movie posters</h1>
+    <ol>
+      <li>Make a free account at <a href="https://www.themoviedb.org/signup">themoviedb.org</a>. In your account settings, open API and copy your key.</li>
+      <li>Paste the key below and press Find posters.</li>
+      <li>Check the posters, then press Save posters.js.</li>
+      <li>Move the saved file into the <b>js</b> folder, replacing the one that is there. Open index.html and the posters appear.</li>
+    </ol>
+    <form id="form" class="narrow">
+      <label for="key">Your TMDB key</label>
+      <input type="password" id="key" autocomplete="off" required>
+      <button class="solid" type="submit" id="go">Find posters</button>
+    </form>
+    <p class="status" id="status" role="status">The key goes only to TMDB. This page doesn't save it.</p>
+    <p><button class="solid" id="save" type="button" hidden>Save posters.js</button></p>
+    <div id="found"></div>
+  </div></main>
+  <script src="../js/films.js"></script>
+  <script src="tmdb.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let result = null;
+
+    $("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      let done = 0;
+      $("go").disabled = true;
+      $("save").hidden = true;
+      $("found").replaceChildren();
+      try {
+        result = await findEverything(FILMS, $("key").value.trim(), (film, poster) => {
+          $("status").textContent = `Looking up ${++done} of ${FILMS.length}`;
+          if (!poster) return;
+          const card = document.createElement("div");
+          const image = document.createElement("img");
+          image.src = poster;
+          image.alt = "";
+          card.append(image, film.title);
+          $("found").append(card);
+        });
+        const count = Object.keys(result.posters).length;
+        $("status").textContent = `Found ${count} of ${FILMS.length} posters.` + (result.missing.length ? ` These keep their patchwork: ${result.missing.join(", ")}.` : "");
+        $("save").hidden = count === 0;
+      } catch (error) {
+        $("status").textContent = error instanceof TypeError ? "Couldn't reach TMDB. Check your internet connection and try again." : error.message;
+      }
+      $("go").disabled = false;
+    });
+
+    $("save").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([postersFile(result)], { type: "text/javascript" }));
+      link.download = "posters.js";
+      link.click();
+      $("status").textContent = "Saved to your downloads. Move posters.js into the js folder, replacing the old one.";
+    });
+  </script>
+</body>
+</html>
